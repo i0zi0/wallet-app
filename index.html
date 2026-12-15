@@ -44,7 +44,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 [dir=rtl] .flip{display:inline-block;transform:scaleX(-1)}
 h1{font-size:30px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
 .pill2{height:36px;border:0;border-radius:18px;padding:0 16px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;white-space:nowrap}
-.bal{position:relative;margin:30px 0 22px;z-index:1}
+.bal{position:relative;margin:22px 0 18px;z-index:1}
 .lblrow{display:flex;align-items:center;gap:8px}
 .bal .lbl{color:var(--mut);font-size:17px}
 .ccy{height:28px;border:0;border-radius:14px;padding:0 10px;background:color-mix(in srgb,var(--ink) 12%,transparent);font-size:12px;font-weight:600;white-space:nowrap}
@@ -58,9 +58,13 @@ h1{font-size:30px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em
 .pill i svg{width:16px;height:16px}
 .pill.solid{background:var(--ink);color:var(--bg)}
 .pill.solid i{background:var(--bg);color:var(--ink)}
-.peek{position:absolute;inset-inline-end:-20px;top:94px;width:74px;height:150px;border:0;padding:0;background:none;z-index:1}
-.peek span{position:absolute;top:0;width:150px;height:150px;border-radius:16px;box-shadow:-8px 0 20px rgba(0,0,0,.3)}
-[dir=rtl] .peek span{box-shadow:8px 0 20px rgba(0,0,0,.3)}
+.peek{display:flex;gap:10px;overflow-x:auto;margin:0 -20px 16px;padding:2px 20px 10px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-inline:20px}.peek::-webkit-scrollbar{display:none}
+.mc{flex:0 0 auto;width:150px;height:92px;border:0;border-radius:18px;padding:12px 14px;color:#111;text-align:start;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;scroll-snap-align:start;box-shadow:0 10px 22px -12px var(--c)}
+.mc::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.22);inset-inline-end:-40px;top:-50px}
+.mc>*{position:relative;z-index:1}.mc.off{opacity:.55}
+.mc .mt{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;gap:6px}.mc .mt span{opacity:.6;font-weight:500;font-size:12px}
+.mc .mb{font-size:18px;font-weight:700;direction:ltr;unicode-bidi:isolate;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc .mb small{font-size:11px;font-weight:600;opacity:.6;margin-inline-start:3px}
+.mc.add{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);border:1.5px dashed color-mix(in srgb,var(--ink) 25%,transparent);align-items:center;justify-content:center;font-size:14px;font-weight:600;gap:4px;box-shadow:none;width:110px}.mc.add::after{display:none}
 .spend{display:flex;align-items:center;justify-content:space-between;gap:12px;background:color-mix(in srgb,var(--ink) 9%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:22px;padding:14px 16px;margin-bottom:10px;min-height:76px}
 .spend .lbl{color:var(--mut);font-size:15px}
 .spend b{display:block;font-size:20px;font-weight:600;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:start}
@@ -306,7 +310,7 @@ select.f option{color:#111}
       <button class="pill" id="addIn"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></i><span id="pInL"></span></button>
     </div>
   </div>
-  <button class="peek" id="peek" data-ia="cards"></button>
+  <div class="peek" id="peek"></div>
   <div class="spend">
     <div><div class="lbl" id="spLbl"></div><b id="sSpent"></b><div class="meter" id="meter"><i id="mfill"></i></div></div>
     <div class="clus" id="clus"></div>
@@ -593,7 +597,9 @@ function render(){
   else $("hint").textContent=t("setBud");
   const al=alertsList();$("bellDot").hidden=!al.length;
   // peek: account colors
-  $("peek").innerHTML=accs().slice(0,3).map((a,k)=>`<span style="background:${AC[a.col]};inset-inline-start:${k*16}px"></span>`).join('');
+  {const it=all();$("peek").innerHTML=accs().map(a=>{const c=AC[a.col],b=accBal(a,it),kl=t("k"+a.kind[0].toUpperCase()+a.kind.slice(1));
+    const bs=a.cur==="IQD"?Math.round(Math.abs(b)).toLocaleString("en"):Math.abs(b).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
+    return `<button class="mc${a.on?"":" off"}" style="background:${c};--c:${c}"><div class="mt"><b>${esc(a.name||kl)}</b><span>${a.last4?"•"+esc(a.last4):""}${a.frozen?" ❄":""}</span></div><div class="mb">${b<0?"−":""}${a.cur==="USD"?"$":""}${esc(bs)}<small>${a.cur==="IQD"?"IQD":""}</small></div></button>`}).join('')+`<button class="mc add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;}
   // cluster
   const by={};items.filter(i=>i.t==="out"&&real(i)).forEach(i=>by[i.c]=(by[i.c]||0)+conv(i.a,i.cur));
   const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
