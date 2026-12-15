@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" data-skin="orange">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -25,15 +25,15 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-touch-callout:none;
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%}body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-touch-callout:none;
   background:radial-gradient(90% 55% at 100% 0%,color-mix(in srgb,var(--pri) 26%,transparent),transparent 70%),radial-gradient(70% 40% at 0% 30%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
 [lang=ar] body{font-family:-apple-system,"SF Arabic","IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
 button,input,select,textarea{font-family:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow:hidden}
-.page{display:none;padding:max(14px,env(safe-area-inset-top)) 20px 120px}.page.on{display:block;animation:fade .3s}
-#p-home.on{display:flex;flex-direction:column;min-height:100vh;padding-bottom:0}
+.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;overflow:hidden}
+.page{display:none;padding:max(14px,calc(env(safe-area-inset-top) + 6px)) 20px 120px}.page.on{display:block;animation:fade .3s}
+#p-home.on,#p-people.on{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0}#p-people.on .psheet{flex:1;border-radius:30px 30px 0 0;margin:6px -20px 0;padding:8px 20px 130px}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:10px}
 .av{width:44px;height:44px;border-radius:50%;border:0;padding:0;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-weight:700;font-size:18px;overflow:hidden;flex:none}
@@ -221,7 +221,7 @@ select.f option{color:#111}
 .alert p{margin:0;font-size:15px}
 .alert p small{display:block;color:var(--smut);font-size:13px}
 /* keypad screen */
-.kp{position:fixed;inset:0;z-index:20;background:var(--sbg);color:var(--sink);transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden}
+.kp{position:fixed;inset:0;z-index:20;background:var(--sbg);color:var(--sink);transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:max(10px,calc(env(safe-area-inset-top) + 8px)) 20px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden}
 .kp.on{transform:none}
 .kin{max-width:440px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1}
 .kh{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin-top:4px}
@@ -233,7 +233,7 @@ select.f option{color:#111}
 .ksel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ksel svg{width:12px;height:12px;flex:none}
 .kmeta{display:flex;justify-content:center;gap:8px;margin-top:6px}
-.kmeta input{height:32px;border:0;border-radius:16px;background:var(--key);padding:0 12px;font-size:13px;color:var(--sink);min-width:0}
+.kmeta input{height:32px;border:0;border-radius:16px;background:var(--key);padding:0 12px;font-size:16px;color:var(--sink);min-width:0}
 .kmeta input[type=date]{width:136px}
 .kmeta input#knote{width:150px}
 .kname{width:100%;height:44px;border:0;border-radius:14px;background:var(--key);padding:0 14px;font-size:16px;color:var(--sink);text-align:center;margin-top:12px}
@@ -267,7 +267,7 @@ select.f option{color:#111}
 .ops{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0 6px;direction:ltr}
 .ops button{height:42px;border:0;background:none;font-size:26px;color:var(--sink);border-radius:12px;transition:background .15s}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
-.keys button{height:56px;border:0;border-radius:18px;background:var(--key);font-size:26px;font-weight:500;color:var(--sink);transition:transform .08s,background .15s}
+.keys button{height:clamp(56px,7.2vh,74px);border:0;border-radius:18px;background:var(--key);font-size:26px;font-weight:500;color:var(--sink);transition:transform .08s,background .15s}
 .keys button:active,.ops button:active,.keys button.hit,.ops button.hit{transform:scale(.94);background:#dedee3}
 .keys svg{width:26px;height:26px}
 .kerr{color:#e5484d;text-align:center;font-size:14px;min-height:18px;margin-top:4px}
@@ -285,7 +285,7 @@ select.f option{color:#111}
 .toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .toast button{height:38px;border:0;border-radius:11px;background:#fff;color:#111;font-weight:600;padding:0 14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.done svg{stroke-dashoffset:0}}
-@media(max-height:700px){.keys button{height:48px}.kamt{min-height:64px}}
+@media(max-height:700px){.keys button{height:48px}.kamt{min-height:64px}}@media(min-height:850px){.kamt{min-height:96px}.keys{gap:10px}.keys button{font-size:30px;border-radius:22px}}
 @media(max-width:360px){.skins{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}.pav{width:62px;height:62px}}
 </style>
 </head>
